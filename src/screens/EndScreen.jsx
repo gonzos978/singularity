@@ -27,12 +27,12 @@ export default function EndScreen({
   const perkEntries = Object.entries(activePerks || {}).filter(([, c]) => c > 0)
 
   return (
-    <div style={{
+    <div className="touch-screen end-screen" style={{
       position: 'absolute', inset: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       backgroundImage: won
-        ? `radial-gradient(ellipse at 50% 38%, rgba(13, 34, 64, 0.52) 0%, rgba(5, 12, 29, 0.78) 58%, rgba(2, 4, 10, 0.92) 100%), url('/assets/background/menu_background.png'), url('/assets/background/background.png')`
-        : `radial-gradient(ellipse at 50% 38%, rgba(42, 12, 27, 0.56) 0%, rgba(14, 6, 18, 0.8) 58%, rgba(3, 4, 10, 0.92) 100%), url('/assets/background/menu_background.png'), url('/assets/background/background.png')`,
+        ? `radial-gradient(ellipse at 50% 38%, rgba(13, 34, 64, 0.52) 0%, rgba(5, 12, 29, 0.78) 58%, rgba(2, 4, 10, 0.92) 100%), url('./assets/background/background.png')`
+        : `radial-gradient(ellipse at 50% 38%, rgba(42, 12, 27, 0.56) 0%, rgba(14, 6, 18, 0.8) 58%, rgba(3, 4, 10, 0.92) 100%), url('./assets/background/background.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       opacity: show ? 1 : 0,
@@ -175,9 +175,9 @@ export default function EndScreen({
         )}
 
         {/* Action buttons */}
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center' }}>
+        <div className="end-actions" style={{ display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center' }}>
           <SpriteButton
-            src={won ? '/assets/buttons/btn_next.png' : '/assets/buttons/btn_start.png'}
+            src={won ? './assets/buttons/btn_next.png' : './assets/buttons/btn_start.png'}
             alt="Play Again"
             height={42}
             glow="rgba(0, 229, 255, 0.65)"

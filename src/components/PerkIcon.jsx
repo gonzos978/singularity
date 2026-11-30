@@ -1,14 +1,14 @@
-// Custom glowing PNG icons (/assets/icons/*) + matching vector icons for every Quantum Perk
+// Custom glowing PNG icons (./assets/icons/*) + matching vector icons for every Quantum Perk
 
 const PNG_ICONS = {
-  ricochet:  '/assets/icons/icon_bounce.png',
-  optics:    '/assets/hud/perk_ricochet.png',
-  horizon:   '/assets/icons/icon_gravity_well.png',
-  gravity:   '/assets/hud/perk_launch.png',
-  cascade:   '/assets/icons/icon_chain.png',
-  echo:      '/assets/icons/icon_chain.png',
-  stasis:    '/assets/hud/perk_slow.png',
-  thrusters: '/assets/hud/perk_launch.png',
+  ricochet:  './assets/icons/icon_bounce.png',
+  optics:    './assets/hud/perk_ricochet.png',
+  horizon:   './assets/icons/icon_gravity_well.png',
+  gravity:   './assets/hud/perk_launch.png',
+  cascade:   './assets/icons/icon_chain.png',
+  echo:      './assets/icons/icon_chain.png',
+  stasis:    './assets/hud/perk_slow.png',
+  thrusters: './assets/hud/perk_launch.png',
 }
 
 export default function PerkIcon({ icon, size = 56, color = '#00e5ff' }) {

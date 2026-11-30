@@ -12,6 +12,7 @@ const VARIANTS = {
 export default function NeonButton({
   children,
   onClick,
+  title,
   variant = 'cyan',
   small = false,
   disabled = false,
@@ -22,6 +23,8 @@ export default function NeonButton({
 
   return (
     <button
+      title={title}
+      aria-label={title}
       disabled={disabled}
       onClick={disabled ? undefined : onClick}
       onMouseEnter={() => !disabled && setHov(true)}

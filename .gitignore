@@ -7,3 +7,6 @@ dist/
 .DS_Store
 Thumbs.db
 content/
+release/
+.firebase/
+firebase-debug.log*

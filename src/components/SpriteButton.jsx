@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-// Crisp hoverable graphic button powered by /assets/buttons/*.png
+// Crisp hoverable graphic button powered by ./assets/buttons/*.png
 export default function SpriteButton({
   src,
   alt,
@@ -15,6 +15,7 @@ export default function SpriteButton({
 
   return (
     <button
+      className="sprite-button"
       disabled={disabled}
       onClick={disabled ? undefined : onClick}
       onMouseEnter={() => !disabled && setHov(true)}

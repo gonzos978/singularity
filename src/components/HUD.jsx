@@ -31,24 +31,24 @@ export default function HUD({
 
   return (
     <>
-      {/* ── Custom Cockpit HUD Frames (/assets/hud/*) ── */}
+      {/* ── Custom Cockpit HUD Frames (./assets/hud/*) ── */}
       {isPortrait ? (
         <>
-          <img src="/assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '25%', top: 0, width: '50%', height: '6.6%', pointerEvents: 'none', opacity: 0.95 }} />
-          <img src="/assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '22%', bottom: 0, width: '56%', height: '7.6%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '25%', top: 0, width: '50%', height: '6.6%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '22%', bottom: 0, width: '56%', height: '7.6%', pointerEvents: 'none', opacity: 0.95 }} />
         </>
       ) : (
         <>
-          <img src="/assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '60.7%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '85.5%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.5%', top: 0, width: '23.05%', height: '9.3%', pointerEvents: 'none', opacity: 0.95 }} />
-          <img src="/assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.45%', top: '88.17%', width: '23.1%', height: '11.83%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '60.7%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '85.5%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.5%', top: 0, width: '23.05%', height: '9.3%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.45%', top: '88.17%', width: '23.1%', height: '11.83%', pointerEvents: 'none', opacity: 0.95 }} />
         </>
       )}
 
@@ -103,7 +103,7 @@ export default function HUD({
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div className="hud-system-controls" style={{ display: 'flex', gap: 6 }}>
             {[
               { label: paused ? '▶' : '⏸', title: 'Pause (P)', onClick: onTogglePause },
               { label: muted ? '🔇' : '🔊', title: 'Mute Audio', onClick: toggleMute },
@@ -112,6 +112,7 @@ export default function HUD({
               <button
                 key={i}
                 title={b.title}
+                aria-label={b.title}
                 onClick={b.onClick}
                 style={{
                   width: 30, height: 26, borderRadius: 5,
@@ -222,7 +223,7 @@ export default function HUD({
       {/* Portrait Mode: Centered Bounty Banner safely above the vertical orbital rail */}
       {isPortrait && bounty && (
         <div style={{
-          position: 'absolute', top: 88, left: '50%', transform: 'translateX(-50%)',
+          position: 'absolute', top: 118, left: '50%', transform: 'translateX(-50%)',
           padding: '5px 14px', borderRadius: 7,
           background: bounty.completed
             ? 'rgba(12, 46, 32, 0.9)'
@@ -244,7 +245,7 @@ export default function HUD({
       {isPortrait ? (
         <>
           {/* Portrait Thumb Controls Row cleanly above panel_perks */}
-          <div style={{
+          <div className="hud-thumb-controls" style={{
             position: 'absolute', bottom: 96, left: 22, right: 22,
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             pointerEvents: 'none',
@@ -282,6 +283,7 @@ export default function HUD({
                     onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = -1 }}
                     onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     style={{ padding: '10px 14px', borderRadius: 9, background: 'rgba(6,16,34,0.86)', border: '1px solid rgba(0,229,255,0.4)', color: '#8eeeff', fontSize: 12 }}
                   >
                     ◀
@@ -292,6 +294,7 @@ export default function HUD({
                     onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 1 }}
                     onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     style={{ padding: '10px 14px', borderRadius: 9, background: 'rgba(6,16,34,0.86)', border: '1px solid rgba(0,229,255,0.4)', color: '#8eeeff', fontSize: 12 }}
                   >
                     ▶
@@ -322,7 +325,7 @@ export default function HUD({
             position: 'absolute', left: '50%', bottom: 14, transform: 'translateX(-50%)',
             display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'auto',
           }}>
-            <img src="/assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 12, width: 'auto', marginBottom: 6, pointerEvents: 'none' }} />
+            <img src="./assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 12, width: 'auto', marginBottom: 6, pointerEvents: 'none' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 36, justifyContent: 'center' }}>
               {activeEntries.length === 0 ? (
                 <span style={{ fontSize: 10, color: 'rgba(130,170,210,0.48)', letterSpacing: 1.6, fontFamily: 'var(--font-display)' }}>
@@ -401,6 +404,7 @@ export default function HUD({
                   onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = -1 }}
                   onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   style={{
                     padding: '7px 10px', borderRadius: 7,
                     background: 'rgba(6, 16, 34, 0.82)', border: '1px solid rgba(0, 229, 255, 0.34)',
@@ -415,6 +419,7 @@ export default function HUD({
                   onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 1 }}
                   onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   style={{
                     padding: '7px 10px', borderRadius: 7,
                     background: 'rgba(6, 16, 34, 0.82)', border: '1px solid rgba(0, 229, 255, 0.34)',
@@ -447,7 +452,7 @@ export default function HUD({
               </div>
             )}
 
-            <img src="/assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 11, width: 'auto', marginBottom: 4, pointerEvents: 'none' }} />
+            <img src="./assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 11, width: 'auto', marginBottom: 4, pointerEvents: 'none' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 14px', minHeight: 36, minWidth: 160, justifyContent: 'center' }}>
               {activeEntries.length === 0 ? (
                 <span style={{ fontSize: 9, color: 'rgba(130,170,210,0.45)', letterSpacing: 1.5, fontFamily: 'var(--font-display)' }}>

@@ -35,6 +35,7 @@ function useResponsiveLayout(overrideMode) {
       const scale = Math.min(window.innerWidth / layout.w, window.innerHeight / layout.h)
       const el = document.getElementById('scale-wrapper')
       if (el) {
+        el.style.setProperty('--touch-target', `${48 / Math.max(scale, 0.1)}px`)
         el.style.width = `${layout.w}px`
         el.style.height = `${layout.h}px`
         el.style.transform = `scale(${scale})`
@@ -194,7 +195,7 @@ export default function App() {
 
   return (
     <div id="scale-wrapper" style={{ width: layout.w, height: layout.h }}>
-      <div className="game-shell">
+      <div className={`game-shell ${layout.isPortrait ? 'portrait-ui' : ''}`}>
         {screen === 'menu' && (
           <MenuScreen
             layout={layout}
