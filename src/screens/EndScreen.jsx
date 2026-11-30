@@ -27,7 +27,7 @@ export default function EndScreen({
   const perkEntries = Object.entries(activePerks || {}).filter(([, c]) => c > 0)
 
   return (
-    <div style={{
+    <div className="touch-screen end-screen" style={{
       position: 'absolute', inset: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       backgroundImage: won
@@ -175,7 +175,7 @@ export default function EndScreen({
         )}
 
         {/* Action buttons */}
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center' }}>
+        <div className="end-actions" style={{ display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center' }}>
           <SpriteButton
             src={won ? './assets/buttons/btn_next.png' : './assets/buttons/btn_start.png'}
             alt="Play Again"

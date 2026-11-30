@@ -74,7 +74,7 @@ export default function PerkDraftOverlay({
   }
 
   return (
-    <div style={{
+    <div className="touch-screen draft-screen" style={{
       position: 'absolute', inset: 0, zIndex: 25,
       background: 'radial-gradient(ellipse at 50% 45%, rgba(8, 16, 36, 0.84) 0%, rgba(2, 5, 14, 0.94) 100%)',
       backdropFilter: 'blur(7px)',
@@ -203,11 +203,11 @@ export default function PerkDraftOverlay({
                       {perk.highlight}
                     </div>
                   </div>
-                  <div style={{ flexShrink: 0 }}>
+                  <div className="perk-select-action" style={{ flexShrink: 0 }}>
                     <SpriteButton
                       src="./assets/buttons/btn_select.png"
                       alt="Select Perk"
-                      height={34}
+                      height={64}
                       glow={cat.glow}
                       onClick={(e) => { e.stopPropagation(); handlePick(perk.id) }}
                     />
@@ -261,7 +261,7 @@ export default function PerkDraftOverlay({
       </div>
 
       {/* ── BOTTOM REROLL & CREDITS BAR (Matches Image 2!) ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+      <div className="draft-footer" style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
         <div style={{
           fontFamily: 'var(--font-display)', fontSize: 13, fontWeight: 700,
           letterSpacing: 1.8, color: '#bfe8ff',

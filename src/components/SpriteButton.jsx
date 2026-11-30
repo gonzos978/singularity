@@ -15,6 +15,7 @@ export default function SpriteButton({
 
   return (
     <button
+      className="sprite-button"
       disabled={disabled}
       onClick={disabled ? undefined : onClick}
       onMouseEnter={() => !disabled && setHov(true)}

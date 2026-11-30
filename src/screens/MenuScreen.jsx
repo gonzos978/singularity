@@ -66,7 +66,7 @@ export default function MenuScreen({
   const mutMult = computeMutatorMultiplier(mutators)
 
   return (
-    <div style={{
+    <div className="touch-screen menu-screen" style={{
       position: 'absolute', inset: 0,
       backgroundImage: `radial-gradient(ellipse at 50% 42%, rgba(8, 14, 34, 0.42) 0%, rgba(4, 8, 22, 0.72) 68%, rgba(2, 4, 12, 0.88) 100%), url('./assets/background/background.png')`,
       backgroundSize: 'cover',
@@ -88,7 +88,7 @@ export default function MenuScreen({
       />
 
       {/* ── TOP NAV BAR ── */}
-      <div style={{
+      <div className="menu-nav" style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         zIndex: 2, marginBottom: 4, flexShrink: 0,
       }}>
@@ -109,7 +109,7 @@ export default function MenuScreen({
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        <div className="menu-nav-buttons" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <NeonButton
             small
             variant="ghost"
@@ -121,9 +121,9 @@ export default function MenuScreen({
           <NeonButton small variant={activeMutCount > 0 ? 'green' : 'gold'} onClick={onChallenges}>
             ⚡ {isPortrait ? 'TRIALS' : 'CHALLENGES'} {activeMutCount > 0 ? `(${mutMult}x)` : ''}
           </NeonButton>
-          <NeonButton small variant="gold" onClick={onHangar}>🚀 {isPortrait ? '' : 'HANGAR'}</NeonButton>
-          <NeonButton small variant="cyan" onClick={onHighScores}>🏆 {isPortrait ? '' : 'SCORES'}</NeonButton>
-          <NeonButton small variant="magenta" onClick={onAchievements}>🎖 {isPortrait ? '' : 'ACHV'}</NeonButton>
+          <NeonButton small title="Hangar" variant="gold" onClick={onHangar}>🚀 {isPortrait ? '' : 'HANGAR'}</NeonButton>
+          <NeonButton small title="Scores" variant="cyan" onClick={onHighScores}>🏆 {isPortrait ? '' : 'SCORES'}</NeonButton>
+          <NeonButton small title="Achievements" variant="magenta" onClick={onAchievements}>🎖 {isPortrait ? '' : 'ACHV'}</NeonButton>
         </div>
       </div>
 
@@ -269,7 +269,7 @@ export default function MenuScreen({
         </div>
 
         {/* Launch Buttons */}
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        <div className="menu-launch-buttons" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <NeonButton
             variant="gold"
             onClick={() => onStartDaily(daily)}

@@ -135,3 +135,18 @@ canvas { display: block; }
 .flight-breach strong { color:#ff6374; letter-spacing:2px; font-family:var(--font-display); font-size:22px; }
 
 .flight-skip { pointer-events:auto; margin-left:12px; padding:5px 8px; border:1px solid #4d829d; border-radius:5px; background:#0a1c30; color:#c7eafa; font-size:11px; cursor:pointer; }
+
+/* Keep portrait touch targets usable after the logical arena is scaled down. */
+.portrait-ui .touch-screen button { min-width:var(--touch-target,80px); min-height:var(--touch-target,80px); touch-action:manipulation; }
+.portrait-ui .touch-screen .sprite-button img { height:var(--touch-target,80px) !important; max-width:100%; object-fit:contain; }
+.portrait-ui .menu-nav { flex-wrap:wrap; gap:12px; margin-bottom:14px !important; }
+.portrait-ui .menu-nav-buttons { flex-basis:100%; display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px !important; }
+.portrait-ui .menu-nav-buttons button { padding:8px 4px !important; font-size:15px !important; letter-spacing:.5px !important; }
+.portrait-ui .menu-launch-buttons { flex-direction:column; align-items:stretch !important; }
+.portrait-ui .menu-launch-buttons button { width:100%; font-size:17px !important; }
+.portrait-ui .end-actions { flex-direction:column; gap:14px !important; }
+.portrait-ui .end-actions button { width:100%; font-size:17px !important; }
+.portrait-ui .draft-screen .perk-card { display:grid !important; grid-template-columns:78px minmax(0,1fr); gap:10px 14px !important; }
+.portrait-ui .perk-select-action { grid-column:1 / -1; width:100%; display:flex; justify-content:center; }
+.portrait-ui .perk-select-action button { width:100%; border-radius:8px; background:rgba(0,229,255,.055) !important; }
+.portrait-ui .draft-footer { flex-wrap:wrap; justify-content:center; gap:16px !important; }
