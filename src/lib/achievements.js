@@ -1,0 +1,18 @@
+export const ACHIEVEMENTS = [
+  { id: 'first_wave',    icon: '🛰️', name: 'Orbital Calibration',  desc: 'Clear Wave 1 in any sector',               check: (r) => r.waveReached >= 2 || r.won },
+  { id: 'warden_slayer', icon: '⚡', name: 'Warden Breaker',       desc: 'Defeat the Wave 5 Sector Boss',            check: (r) => r.waveReached >= 6 || r.won },
+  { id: 'singularity',   icon: '🕳️', name: 'Singularity Master',   desc: 'Clear all 10 waves and defeat the Overlord', check: (r) => r.won },
+  { id: 'bank_master',   icon: '📐', name: 'Trick Shot Pilot',     desc: 'Land 10 ricochet bank matches in one run', check: (r) => r.bankMatches >= 10 },
+  { id: 'supernova',     icon: '💥', name: 'Supernova Chain',      desc: 'Trigger a 4x cascade combo',               check: (r) => r.maxCombo >= 4 },
+  { id: 'harmonic_6',    icon: '🎵', name: 'Harmonic Resonance',   desc: 'Trigger a 6x cascade combo',               check: (r) => r.maxCombo >= 6 },
+  { id: 'horizon_dare',  icon: '🔥', name: 'Event Horizon Dare',   desc: 'Score 10,000+ points in a single run',     check: (r) => r.score >= 10000 },
+  { id: 'cosmic_50k',    icon: '🌟', name: 'Galactic Legend',      desc: 'Score 50,000+ points in a single run',     check: (r) => r.score >= 50000 },
+  { id: 'big_clear',     icon: '☄️', name: 'Quantum Collapse',     desc: 'Clear 6+ orbs in a single match',          check: (r) => r.maxClear >= 6 },
+  { id: 'daily_pilot',   icon: '📅', name: 'Daily Singularity',    desc: 'Complete a Daily Singularity run',         check: (r) => r.isDaily && r.waveReached >= 2 },
+  { id: 'fleet_builder', icon: '🚀', name: 'Orbital Armada',       desc: 'Unlock a second orbital cannon',           check: (r, st, meta) => (meta?.unlockedShips?.length || 1) >= 2 },
+  { id: 'trial_winner',  icon: '⚡', name: 'Trial Champion',       desc: 'Complete any curated Challenge Trial',     check: (r, st, meta) => (meta?.completedTrials?.length || 0) >= 1 },
+  { id: 'bounty_hunter', icon: '🎯', name: 'Bounty Hunter',        desc: 'Complete 3+ Wave Bounties in a single run',check: (r) => (r.bountiesCompleted || 0) >= 3 },
+  { id: 'endless_12',    icon: '∞',  name: 'Endless Voyager',      desc: 'Reach Wave 12 in Endless Overdrive',       check: (r) => r.waveReached >= 12 },
+  { id: 'core_breaker',  icon: '🌌', name: 'Singularity Core',     desc: 'Clear Sector 06: Singularity Core',        check: (r) => r.won && r.trackIdx === 5 },
+  { id: 'personal_best', icon: '📈', name: 'New Record',           desc: 'Set a new all-time high score',            check: (r, st, meta, newBest) => newBest },
+]

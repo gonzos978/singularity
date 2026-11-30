@@ -1,0 +1,3 @@
+# First minute improvements
+
+Approved scope: gentler opening, progressive controls, readable ammo, collision preview, breach explanation, and match feedback. Standard runs use three colors and 22 orbs at 65% speed in wave one, with a basic three-match bounty. Wave two runs at 85% speed. Daily, trials and mutator runs retain their rules. Teach shoot, swap, orbit and bank shots in sequence. Show named ammo and matching glyphs, highlight the predicted target, and hold the failed board for 1.8 seconds with the breach point marked. Preserve the existing sound and burst system; add concise first-match feedback.

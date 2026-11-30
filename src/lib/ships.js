@@ -1,0 +1,75 @@
+// Unlockable Orbital Cannons (Meta-Progression via Stardust) with custom ship sprites
+
+export const SHIPS = [
+  {
+    id: 'vanguard',
+    name: 'Vanguard Mk-I',
+    role: 'Balanced Orbital Interceptor',
+    cost: 0,
+    accent: '#00e5ff',
+    hullColor: 0x3b6ea5,
+    trimColor: 0x00e5ff,
+    sprite: '/assets/ships/ship_cyan.png',
+    tint: 0xffffff,
+    desc: 'Standard orbital rail cannon with agile maneuvering and 1-bounce plasma optics.',
+    perksText: '1-bounce preview · Agile rail speed',
+    bonuses: {
+      railSpeedMult: 0,
+      bulletSpeedMult: 0,
+      previewBounces: 0,
+    },
+  },
+  {
+    id: 'twin_striker',
+    name: 'Gemini Twin-Shot',
+    role: 'Rapid Assault Vessel',
+    cost: 120,
+    accent: '#c44dff',
+    hullColor: 0x6f2d8c,
+    trimColor: 0xc44dff,
+    sprite: '/assets/ships/ship_purple.png',
+    tint: 0xffffff,
+    desc: 'Twin plasma capacitors launch bonus homing micro-orbs every 4th shot with boosted velocity.',
+    perksText: 'Starts with Twin Resonance · +18% shot speed',
+    bonuses: {
+      bulletSpeedMult: 0.18,
+      twinInterval: 4,
+    },
+  },
+  {
+    id: 'laser_spectre',
+    name: 'Spectre Laser Sight',
+    role: 'Precision Ricochet Sniper',
+    cost: 220,
+    accent: '#32ff8a',
+    hullColor: 0x1c6e5c,
+    trimColor: 0x32ff8a,
+    sprite: '/assets/ships/ship_cyan.png',
+    tint: 0x7effc6,
+    desc: 'Tactical dual-bounce trajectory laser with supercharged ricochet multipliers.',
+    perksText: '2-bounce preview · +75% bank shot score',
+    bonuses: {
+      previewBounces: 1,
+      bankScoreMult: 0.75,
+    },
+  },
+  {
+    id: 'grav_dreadnought',
+    name: 'Aegis Dreadnought',
+    role: 'Singularity Repulsor',
+    cost: 350,
+    accent: '#ff9e1b',
+    hullColor: 0x7c5319,
+    trimColor: 0xff9e1b,
+    sprite: '/assets/ships/ship_orange.png',
+    tint: 0xffffff,
+    desc: 'Heavy gravity repulsors amplify snap-back force and arm a built-in Antimatter Failsafe.',
+    perksText: '+50% snap-back push · 1 Failsafe Pulse / wave',
+    bonuses: {
+      snapBackMult: 0.5,
+      failsafeCharges: 1,
+    },
+  },
+]
+
+export const SHIP_BY_ID = Object.fromEntries(SHIPS.map(s => [s.id, s]))
