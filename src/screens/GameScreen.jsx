@@ -1,3 +1,4 @@
+import { platform } from '../lib/platform.js'
 import { useEffect, useRef, useState } from 'react'
 import { Renderer } from '../game/Renderer.js'
 import { angleFromCenter, isNearRail } from '../game/pathHelpers.js'
@@ -75,14 +76,17 @@ export default function GameScreen({
 
   const togglePause = () => {
     const gs = gsRef.current
-    if (!gs || gs.waveCleared || gs.over) return
+    if (!gs || platform.isPaused || gs.waveCleared || gs.over) return
     const next = !gs.paused
     gs.paused = next
     setPaused(next)
+    next ? platform.gameplayStop() : platform.gameplayStart()
     next ? SFX.pause() : SFX.resume()
   }
 
   const goMenu = () => {
+    platform.gameplayStop()
+    platform.interstitial('return_menu')
     SFX.menu()
     onMenu()
   }
@@ -93,6 +97,9 @@ export default function GameScreen({
     r.advanceToNextWave(perkId)
     setActivePerks({ ...r.gs.activePerks })
     setDraftWave(null)
+    setPaused(false)
+    r.gs.paused = platform.isPaused
+    if (!platform.isPaused) platform.gameplayStart()
   }
 
   const handleSpendCredits = (amount) => {
@@ -115,6 +122,7 @@ export default function GameScreen({
       {
         onHudUpdate: (snapshot) => setHud(snapshot),
         onWaveClear: (gs) => {
+          platform.gameplayStop()
           setHud({
             score: gs.score,
             credits: gs.credits,
@@ -135,13 +143,17 @@ export default function GameScreen({
           })
           setDraftWave(gs.wave)
         },
-        onRunEnd: (won, gs) => onRunEnd(won, gs),
+        onRunEnd: (won, gs) => { platform.gameplayStop(); onRunEnd(won, gs) },
       }
     )
 
     const cv = r.canvas
     rRef.current = r
     gsRef.current = r.gs
+    const unsubscribePause = platform.subscribePause(value => {
+      if (value) { r.gs.paused = true; r.gs.railInput = 0; setPaused(true); platform.gameplayStop() }
+    })
+    if (!platform.isPaused) platform.gameplayStart()
 
     setFlight({ col: r.gs.nextCol, next: r.gs.queueCol, wild: r.gs.nextWild, coach: r.gs.getCoaching(), breach: false })
     // Periodic HUD sync (danger meter, stasis, orbs count, bounty progress, aim-brake)
@@ -311,6 +323,8 @@ export default function GameScreen({
     window.addEventListener('keyup', onKeyUp)
 
     return () => {
+      unsubscribePause()
+      platform.gameplayStop()
       window.removeEventListener('blur', pauseOnBlur)
       document.removeEventListener('visibilitychange', pauseWhenHidden)
       cv.removeEventListener('mousemove', onMouseMove)

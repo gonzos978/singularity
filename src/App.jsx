@@ -1,3 +1,4 @@
+import { platform } from './lib/platform.js'
 import { useState, useEffect } from 'react'
 import { getLayout, detectOrientationMode } from './lib/viewport.js'
 import { ACHIEVEMENTS } from './lib/achievements.js'
@@ -53,6 +54,19 @@ export default function App() {
   const [orientationOverride, setOrientationOverride] = useState(null) // null = auto, 'portrait', 'landscape'
   const layout = useResponsiveLayout(orientationOverride)
 
+  const [saveError, setSaveError] = useState(null)
+  const [platformPaused, setPlatformPaused] = useState(platform.isPaused)
+  useEffect(() => platform.subscribeSaveError(setSaveError), [])
+  useEffect(() => platform.subscribePause(setPlatformPaused), [])
+  useEffect(() => {
+    let cancelled = false
+    const frame = requestAnimationFrame(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.images].map(img => img.decode().catch(() => {})))
+      if (!cancelled) platform.gameReady()
+    })
+    return () => { cancelled = true; cancelAnimationFrame(frame) }
+  }, [])
   const [screen, setScreen] = useState('menu')
   const [meta, setMeta] = useState(loadMeta)
   const [mutators, setMutators] = useState({})
@@ -75,7 +89,11 @@ export default function App() {
     setMutators(m => ({ ...m, [id]: !m[id] }))
   }
 
+  const enterFullscreen = () => {
+    if (platform.isTouchDevice && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
+  }
   const startRun = (trackIdx) => {
+    enterFullscreen()
     setRunCfg({
       trackIdx,
       seed: Math.floor(Math.random() * 0xffffffff),
@@ -90,6 +108,7 @@ export default function App() {
   }
 
   const startDaily = (daily) => {
+    enterFullscreen()
     setRunCfg({
       trackIdx: daily.trackIdx,
       seed: daily.seed,
@@ -104,6 +123,7 @@ export default function App() {
   }
 
   const startTrial = (trial) => {
+    enterFullscreen()
     setRunCfg({
       trackIdx: trial.trackIdx,
       seed: Math.floor(Math.random() * 0xffffffff),
@@ -118,6 +138,7 @@ export default function App() {
   }
 
   const replayCurrent = () => {
+    enterFullscreen()
     setRunCfg(cfg => ({
       ...cfg,
       seed: cfg.isDaily ? cfg.seed : Math.floor(Math.random() * 0xffffffff),
@@ -187,6 +208,7 @@ export default function App() {
     setToasts(newlyEarned)
     setResult({ ...summary, newBest })
     setScreen('end')
+    platform.interstitial('run_end')
   }
 
   const handleSelectShip = (shipId) => setMeta(selectShip(shipId))
@@ -196,6 +218,8 @@ export default function App() {
   return (
     <div id="scale-wrapper" style={{ width: layout.w, height: layout.h }}>
       <div className={`game-shell ${layout.isPortrait ? 'portrait-ui' : ''}`}>
+        {saveError && <div className="save-error" role="alert">Progress could not be saved. <button onClick={() => platform.flush().catch(() => {})}>RETRY SAVE</button></div>}
+        {platformPaused && <div className="platform-blocker" role="status">PAUSED</div>}
         {screen === 'menu' && (
           <MenuScreen
             layout={layout}

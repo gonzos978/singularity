@@ -1,3 +1,4 @@
+import { platform } from './platform.js'
 import { getTodayDateKey } from './rng.js'
 
 const SK = {
@@ -10,7 +11,7 @@ const SK = {
 
 function loadJSON(key, def) {
   try {
-    const v = localStorage.getItem(key)
+    const v = platform.getItem(key)
     return v ? JSON.parse(v) : def
   } catch {
     return def
@@ -18,7 +19,7 @@ function loadJSON(key, def) {
 }
 
 function saveJSON(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)) } catch {}
+  try { platform.setItem(key, JSON.stringify(val)) } catch {}
 }
 
 // ── Meta-progression (Stardust, Ships, Unlockable Perks) ──

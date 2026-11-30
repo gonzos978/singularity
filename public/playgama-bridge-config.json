@@ -1,0 +1,15 @@
+{
+  "platforms": {},
+  "advertisement": {
+    "interstitial": {
+      "placements": [
+        {
+          "id": "run_end"
+        },
+        {
+          "id": "return_menu"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { platform } from '../lib/platform.js'
 import { useState } from 'react'
 import { TRACKS } from '../lib/tracks.js'
 import { SHIP_BY_ID } from '../lib/ships.js'
@@ -297,7 +298,7 @@ export default function MenuScreen({
         fontFamily: 'var(--font-display)', fontSize: 8.5, letterSpacing: 2,
         color: '#5a82a8',
       }}>
-        AIM: MOUSE / TOUCH · SMART AUTO-ORBIT (AUTO-BRAKES ON BUMPERS · R / RIGHT-CLICK TO FLIP · O FOR MANUAL) · SWAP: SPACE
+        {platform.isTouchDevice ? 'TAP TO AIM & FIRE · SWAP TO CHANGE COLOR · FLIP TO REVERSE ORBIT · AUTO / MANUAL ORBIT' : 'AIM: MOUSE / TOUCH · SMART AUTO-ORBIT (AUTO-BRAKES ON BUMPERS · R / RIGHT-CLICK TO FLIP · O FOR MANUAL) · SWAP: SPACE'}
       </div>
     </div>
   )

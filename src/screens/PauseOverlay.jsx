@@ -1,3 +1,4 @@
+import { platform } from '../lib/platform.js'
 import NeonButton from '../components/NeonButton.jsx'
 
 export default function PauseOverlay({ layout, onResume, onToggleOrientation, onMenu }) {
@@ -26,9 +27,9 @@ export default function PauseOverlay({ layout, onResume, onToggleOrientation, on
         border: '1px solid rgba(0, 229, 255, 0.28)',
         fontSize: 12, color: '#a8d2f0',
       }}>
-        <div><strong style={{ color: '#00e5ff' }}>AIM & FIRE:</strong> Mouse / Tap (Auto-Brakes on Bumpers!)</div>
-        <div><strong style={{ color: '#00e5ff' }}>AUTO-ORBIT:</strong> R / Right-Click Flip · O Toggle · A/D Override</div>
-        <div><strong style={{ color: '#e040fb' }}>SWAP ORB:</strong> Space / ⇄ Button</div>
+        <div><strong style={{ color: '#00e5ff' }}>AIM & FIRE:</strong> {platform.isTouchDevice ? 'Tap the playfield' : 'Mouse / Tap (Auto-Brakes on Bumpers!)'}</div>
+        <div><strong style={{ color: '#00e5ff' }}>AUTO-ORBIT:</strong> {platform.isTouchDevice ? 'Tap FLIP to reverse; AUTO / MANUAL to switch' : 'R / Right-Click Flip · O Toggle · A/D Override'}</div>
+        <div><strong style={{ color: '#e040fb' }}>SWAP ORB:</strong> {platform.isTouchDevice ? 'Tap ⇄ SWAP' : 'Space / ⇄ Button'}</div>
         <div><strong style={{ color: '#ffbe2e' }}>ARMOR CORES:</strong> Bank off Bumpers!</div>
       </div>
 

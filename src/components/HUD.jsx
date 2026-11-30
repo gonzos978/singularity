@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { platform } from '../lib/platform.js'
+import { useEffect, useState } from 'react'
 import { TOTAL_WAVES, BOSS_WAVES } from '../lib/constants.js'
 import { PERK_BY_ID, PERK_CATEGORIES } from '../lib/perks.js'
 import PerkIcon from './PerkIcon.jsx'
@@ -17,8 +18,10 @@ export default function HUD({
   gsRef,
 }) {
   const [muted, setMuted] = useState(SFX.isMuted())
+  useEffect(() => SFX.subscribeMute(setMuted), [])
   const [hoveredPerk, setHoveredPerk] = useState(null)
 
+  const touch = platform.isTouchDevice
   const isPortrait = !!layout?.isPortrait
   const wave = hud.wave || 1
   const totalWaves = hud.endless ? '∞' : (hud.totalWaves || TOTAL_WAVES)
@@ -105,7 +108,7 @@ export default function HUD({
 
           <div className="hud-system-controls" style={{ display: 'flex', gap: 6 }}>
             {[
-              { label: paused ? '▶' : '⏸', title: 'Pause (P)', onClick: onTogglePause },
+              { label: paused ? '▶' : '⏸', title: touch ? 'Pause' : 'Pause (P)', onClick: onTogglePause },
               { label: muted ? '🔇' : '🔊', title: 'Mute Audio', onClick: toggleMute },
               { label: '⌂', title: 'Main Menu', onClick: onMenu },
             ].map((b, i) => (
@@ -367,7 +370,7 @@ export default function HUD({
           <div style={{ display: 'flex', gap: 6, alignItems: 'center', pointerEvents: 'auto' }}>
             <button
               onClick={onToggleAutoOrbit}
-              title="Toggle Auto-Orbit vs Manual (O)"
+              title={touch ? 'Toggle automatic orbit' : 'Toggle Auto-Orbit vs Manual (O)'}
               style={{
                 padding: '7px 12px', borderRadius: 7,
                 background: hud.autoOrbit ? 'rgba(0, 42, 62, 0.88)' : 'rgba(6, 16, 34, 0.82)',
@@ -379,14 +382,14 @@ export default function HUD({
             >
               {hud.autoOrbit
                 ? (hud.aimBrake ? '◎ BRAKE' : `AUTO ${hud.autoOrbitDir > 0 ? '↻' : '↺'}`)
-                : 'MANUAL (O)'}
+                : (touch ? 'MANUAL' : 'MANUAL (O)')}
             </button>
 
             {hud.autoOrbit ? (
               <button
                 onClick={onFlipOrbit}
                 onTouchStart={(e) => { e.preventDefault(); onFlipOrbit() }}
-                title="Reverse Orbit Direction (R or Right-Click)"
+                title={touch ? 'Reverse orbit direction' : 'Reverse Orbit Direction (R or Right-Click)'}
                 style={{
                   padding: '7px 12px', borderRadius: 7,
                   background: 'rgba(6, 16, 34, 0.84)',
@@ -394,7 +397,7 @@ export default function HUD({
                   color: '#bfefff', fontSize: 10, letterSpacing: 1.2,
                 }}
               >
-                ⇄ FLIP (R)
+                {touch ? '⇄ FLIP' : '⇄ FLIP (R)'}
               </button>
             ) : (
               <>
@@ -411,7 +414,7 @@ export default function HUD({
                     color: '#8eeeff', fontSize: 10, letterSpacing: 1,
                   }}
                 >
-                  ◀ (A)
+                  {touch ? '◀' : '◀ (A)'}
                 </button>
                 <button
                   onMouseDown={() => { if (gsRef.current) gsRef.current.railInput = 1 }}
@@ -426,7 +429,7 @@ export default function HUD({
                     color: '#8eeeff', fontSize: 10, letterSpacing: 1,
                   }}
                 >
-                  (D) ▶
+                  {touch ? '▶' : '(D) ▶'}
                 </button>
               </>
             )}
@@ -505,7 +508,7 @@ export default function HUD({
                 boxShadow: hud.noSwap ? 'none' : '0 0 14px rgba(224, 64, 251, 0.22)',
               }}
             >
-              {hud.noSwap ? '🔒 SWAP LOCKED' : '⇄ SWAP (SPACE)'}
+              {hud.noSwap ? '🔒 SWAP LOCKED' : (touch ? '⇄ SWAP' : '⇄ SWAP (SPACE)')}
             </button>
           </div>
         </div>

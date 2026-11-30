@@ -454,8 +454,8 @@ export class GState {
 
   getCoaching() {
     if (!this.guidedRun || this.wave > 2) return null
-    if (this.matchesMade === 0) return { title: '01 / MATCH', text: 'Aim at a matching pair. Click or tap to make a group of 3.' }
-    if (!this.hasSwapped) return { title: '02 / SWAP', text: 'Need another color? Press SPACE or tap SWAP to exchange your two orbs.' }
+    if (this.matchesMade === 0) return { title: '01 / MATCH', text: 'Aim at a matching pair. Aim and fire to make a group of 3.' }
+    if (!this.hasSwapped) return { title: '02 / SWAP', text: 'Need another color? Use SWAP to exchange your two orbs.' }
     if (!this.hasFlipped) return { title: '03 / ORBIT', text: 'Find a better angle: R or FLIP reverses your orbit. O switches to manual.' }
     if (this.bankMatches === 0) return { title: '04 / BANK', text: 'Aim at a glowing deflector. Follow the cyan bounce path to a matching pair.' }
     return null

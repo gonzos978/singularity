@@ -42,3 +42,7 @@ Standard runs include a gentler opening and progressive flight guidance. Daily a
 - `src/components/`: HUD and reusable interface elements
 - `src/lib/`: sectors, perks, ships, audio, and persistence
 - `public/assets/`: game artwork
+
+## Playgama build
+
+Run `npm run build:playgama` to validate and package `release/singularity-playgama.zip`. See [Playgama integration notes](docs/PLAYGAMA.md) for SDK behavior and hosted QA checks.
