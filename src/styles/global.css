@@ -150,3 +150,12 @@ canvas { display: block; }
 .portrait-ui .perk-select-action { grid-column:1 / -1; width:100%; display:flex; justify-content:center; }
 .portrait-ui .perk-select-action button { width:100%; border-radius:8px; background:rgba(0,229,255,.055) !important; }
 .portrait-ui .draft-footer { flex-wrap:wrap; justify-content:center; gap:16px !important; }
+
+/* Large in-game portrait controls occupy the corners above the playfield. */
+.portrait-ui .hud-system-controls { height:0; }
+.portrait-ui .hud-system-controls button { position:absolute; width:var(--touch-target,84px) !important; height:var(--touch-target,84px) !important; font-size:30px !important; border-radius:10px !important; touch-action:manipulation; }
+.portrait-ui .hud-system-controls button:nth-child(1) { left:20px; top:52px; }
+.portrait-ui .hud-system-controls button:nth-child(2) { right:20px; top:52px; }
+.portrait-ui .hud-system-controls button:nth-child(3) { right:20px; top:calc(60px + var(--touch-target,84px)); }
+.portrait-ui .hud-thumb-controls button { min-width:var(--touch-target,84px); min-height:var(--touch-target,84px); font-size:18px !important; border-radius:12px !important; touch-action:manipulation; }
+.portrait-ui .pause-screen button { font-size:17px !important; }

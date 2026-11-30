@@ -3,7 +3,7 @@ import NeonButton from '../components/NeonButton.jsx'
 export default function PauseOverlay({ layout, onResume, onToggleOrientation, onMenu }) {
   const isPortrait = !!layout?.isPortrait
   return (
-    <div style={{
+    <div className="touch-screen pause-screen" style={{
       position: 'absolute', inset: 0, zIndex: 30,
       background: 'rgba(3, 6, 16, 0.82)',
       backdropFilter: 'blur(7px)',

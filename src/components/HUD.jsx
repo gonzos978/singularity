@@ -103,7 +103,7 @@ export default function HUD({
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div className="hud-system-controls" style={{ display: 'flex', gap: 6 }}>
             {[
               { label: paused ? '▶' : '⏸', title: 'Pause (P)', onClick: onTogglePause },
               { label: muted ? '🔇' : '🔊', title: 'Mute Audio', onClick: toggleMute },
@@ -112,6 +112,7 @@ export default function HUD({
               <button
                 key={i}
                 title={b.title}
+                aria-label={b.title}
                 onClick={b.onClick}
                 style={{
                   width: 30, height: 26, borderRadius: 5,
@@ -244,7 +245,7 @@ export default function HUD({
       {isPortrait ? (
         <>
           {/* Portrait Thumb Controls Row cleanly above panel_perks */}
-          <div style={{
+          <div className="hud-thumb-controls" style={{
             position: 'absolute', bottom: 96, left: 22, right: 22,
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             pointerEvents: 'none',
@@ -282,6 +283,7 @@ export default function HUD({
                     onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = -1 }}
                     onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     style={{ padding: '10px 14px', borderRadius: 9, background: 'rgba(6,16,34,0.86)', border: '1px solid rgba(0,229,255,0.4)', color: '#8eeeff', fontSize: 12 }}
                   >
                     ◀
@@ -292,6 +294,7 @@ export default function HUD({
                     onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 1 }}
                     onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                     style={{ padding: '10px 14px', borderRadius: 9, background: 'rgba(6,16,34,0.86)', border: '1px solid rgba(0,229,255,0.4)', color: '#8eeeff', fontSize: 12 }}
                   >
                     ▶
@@ -401,6 +404,7 @@ export default function HUD({
                   onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = -1 }}
                   onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   style={{
                     padding: '7px 10px', borderRadius: 7,
                     background: 'rgba(6, 16, 34, 0.82)', border: '1px solid rgba(0, 229, 255, 0.34)',
@@ -415,6 +419,7 @@ export default function HUD({
                   onMouseLeave={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   onTouchStart={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 1 }}
                   onTouchEnd={(e) => { e.preventDefault(); if (gsRef.current) gsRef.current.railInput = 0 }}
+                    onTouchCancel={() => { if (gsRef.current) gsRef.current.railInput = 0 }}
                   style={{
                     padding: '7px 10px', borderRadius: 7,
                     background: 'rgba(6, 16, 34, 0.82)', border: '1px solid rgba(0, 229, 255, 0.34)',
