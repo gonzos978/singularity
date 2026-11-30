@@ -6,7 +6,7 @@ export default function FlightGuide({ flight, portrait, dismissed, onDismiss }) 
   const current = ORB_COLORS[flight.col]
   const next = ORB_COLORS[flight.next]
   return <>
-    <div className="flight-ammo" style={{ top: portrait ? 44 : 8, left: portrait ? '50%' : '73%' }} aria-label="Loaded and next orb">
+    <div className="flight-ammo" style={{ top: portrait ? 54 : 8, left: portrait ? '50%' : '73%' }} aria-label="Loaded and next orb">
       <div className="flight-loaded" style={{ color: flight.wild ? '#fff' : current.css }}>
         <span className="flight-orb">{flight.wild ? '✦' : GLYPHS[flight.col]}</span>
         <span><small>LOADED</small><strong>{flight.wild ? 'Wildcard' : current.name}</strong></span>
