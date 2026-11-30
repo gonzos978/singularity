@@ -1,3 +1,4 @@
+import { advanceSimulation } from './advanceSimulation.js'
 import * as PIXI from 'pixi.js'
 import { BR, ORB_COLORS } from '../lib/constants.js'
 import { HD_RATIO } from '../lib/viewport.js'
@@ -64,7 +65,7 @@ void main(void) {
 }
 `
 
-// Preload and cache texture handles from /assets/*
+// Preload and cache texture handles from ./assets/*
 function loadTex(path) {
   return PIXI.Texture.from(path)
 }
@@ -102,25 +103,25 @@ export class Renderer {
       autoDensity: false,
     })
 
-    // ── Load custom sprite textures from /assets/ ──
+    // ── Load custom sprite textures from ./assets/ ──
     this.tex = {
-      background: loadTex('/assets/background/background.png'),
-      rings: loadTex('/assets/background/rings.png'),
-      blackHole: loadTex('/assets/ships/black_hole.png'),
-      ship: loadTex(this.gs.ship.sprite || '/assets/ships/ship_cyan.png'),
+      background: loadTex('./assets/background/background.png'),
+      rings: loadTex('./assets/background/rings.png'),
+      blackHole: loadTex('./assets/ships/black_hole.png'),
+      ship: loadTex(this.gs.ship.sprite || './assets/ships/ship_cyan.png'),
       orbs: ORB_COLORS.map(c => [
-        loadTex(`/assets/orbs/orb_${c.key}_1.png`),
-        loadTex(`/assets/orbs/orb_${c.key}_2.png`),
+        loadTex(`./assets/orbs/orb_${c.key}_1.png`),
+        loadTex(`./assets/orbs/orb_${c.key}_2.png`),
       ]),
-      asteroids: Array.from({ length: 8 }, (_, i) => loadTex(`/assets/asteroids/asteroid_${i + 1}.png`)),
-      crosshairSolid: loadTex('/assets/fx/crosshair_solid.png'),
-      crosshairDashed: loadTex('/assets/fx/crosshair_dashed.png'),
-      orbit1: loadTex('/assets/fx/orbit_1.png'),
-      orbit2: loadTex('/assets/fx/orbit_2.png'),
-      particlesBlue: loadTex('/assets/fx/particles_blue.png'),
-      particlesOrange: loadTex('/assets/fx/particles_orange.png'),
-      spark1: loadTex('/assets/fx/spark_1.png'),
-      spark2: loadTex('/assets/fx/spark_2.png'),
+      asteroids: Array.from({ length: 8 }, (_, i) => loadTex(`./assets/asteroids/asteroid_${i + 1}.png`)),
+      crosshairSolid: loadTex('./assets/fx/crosshair_solid.png'),
+      crosshairDashed: loadTex('./assets/fx/crosshair_dashed.png'),
+      orbit1: loadTex('./assets/fx/orbit_1.png'),
+      orbit2: loadTex('./assets/fx/orbit_2.png'),
+      particlesBlue: loadTex('./assets/fx/particles_blue.png'),
+      particlesOrange: loadTex('./assets/fx/particles_orange.png'),
+      spark1: loadTex('./assets/fx/spark_1.png'),
+      spark2: loadTex('./assets/fx/spark_2.png'),
     }
 
     // Root world container (for micro screen-shake)
@@ -1084,7 +1085,7 @@ export class Renderer {
     const prevCredits = this.gs.credits
     const prevCombo = this.gs.comboDisplay
 
-    this.gs.tick(dt)
+    this.simulationMs = advanceSimulation(this.gs, this.app.ticker.deltaMS, this.simulationMs)
 
     if (this.gs.shake > 0.1) {
       this.world.x = (Math.random() - 0.5) * this.gs.shake * 1.8

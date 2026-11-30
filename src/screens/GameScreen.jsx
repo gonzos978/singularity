@@ -36,6 +36,7 @@ export default function GameScreen({
 
   const [paused, setPaused] = useState(false)
   const [flight, setFlight] = useState(null)
+  const [tipsDismissed, setTipsDismissed] = useState(false)
   const [draftWave, setDraftWave] = useState(null)
   const [activePerks, setActivePerks] = useState({})
   const [hud, setHud] = useState({
@@ -258,6 +259,8 @@ export default function GameScreen({
     }
 
     const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.repeat && ['Space', 'KeyR', 'KeyO', 'Escape', 'KeyP'].includes(e.code)) return
       if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault()
       if (e.code === 'Space') {
         gsRef.current?.swap()
@@ -271,7 +274,7 @@ export default function GameScreen({
         handleToggleAutoOrbit()
         return
       }
-      if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'KeyP' || (e.code === 'Escape' && !document.fullscreenElement)) {
         togglePause()
         return
       }
@@ -284,6 +287,19 @@ export default function GameScreen({
       updateRailInput()
     }
 
+    // A platform navigation or lost focus must never leave the simulation running.
+    const pauseOnBlur = () => {
+      const gs = gsRef.current
+      keysDown.clear()
+      if (!gs) return
+      gs.railInput = 0
+      if (!gs.over && !gs.waveCleared) { gs.paused = true; setPaused(true) }
+      SFX.suspend()
+    }
+    const pauseWhenHidden = () => { if (document.hidden) pauseOnBlur() }
+    window.addEventListener('blur', pauseOnBlur)
+    document.addEventListener('visibilitychange', pauseWhenHidden)
+
     cv.addEventListener('mousemove', onMouseMove)
     cv.addEventListener('mousedown', onMouseDown)
     cv.addEventListener('contextmenu', onContextMenu)
@@ -295,6 +311,8 @@ export default function GameScreen({
     window.addEventListener('keyup', onKeyUp)
 
     return () => {
+      window.removeEventListener('blur', pauseOnBlur)
+      document.removeEventListener('visibilitychange', pauseWhenHidden)
       cv.removeEventListener('mousemove', onMouseMove)
       cv.removeEventListener('mousedown', onMouseDown)
       cv.removeEventListener('contextmenu', onContextMenu)
@@ -333,7 +351,7 @@ export default function GameScreen({
         />
       </div>
 
-      {!paused && draftWave === null && <FlightGuide flight={flight} portrait={layout.isPortrait} />}
+      {!paused && draftWave === null && <FlightGuide flight={flight} portrait={layout.isPortrait} dismissed={tipsDismissed} onDismiss={() => setTipsDismissed(true)} />}
 
       {/* LAYER 3: Between-Wave Quantum Perk Draft */}
       {draftWave !== null && (

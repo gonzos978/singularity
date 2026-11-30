@@ -6,7 +6,7 @@ let muted = false
 
 const getCtx = () => {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)()
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+  if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume().catch(() => {})
   return ctx
 }
 
@@ -85,6 +85,9 @@ function noise({ duration = 0.1, vol = 0.16, freq = 1000, q = 1, delay = 0 }) {
 }
 
 const SFX = {
+  // Called directly from user gestures, including the first gesture after iOS interruptions.
+  unlock: () => { try { getCtx() } catch {} },
+  suspend: () => { if (ctx?.state === 'running') ctx.suspend().catch(() => {}) },
   isMuted: () => muted,
   toggleMute: () => { muted = !muted; return muted },
 

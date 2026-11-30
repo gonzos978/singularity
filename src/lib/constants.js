@@ -16,7 +16,7 @@ export const BR = 15            // orb radius
 export const BD = BR * 2 + 1    // uniform arc-length spacing
 export const BSPEED = 16.5      // base projectile speed (px per 60fps tick)
 
-// 5 high-contrast neon plasma orb colors matching /assets/orbs/ sprites + accessibility glyphs
+// 5 high-contrast neon plasma orb colors matching ./assets/orbs/ sprites + accessibility glyphs
 export const ORB_COLORS = [
   { name: 'Cyan',   hex: 0x00d8ff, dark: 0x005b99, glow: 0x72f4ff, css: '#00d8ff', shape: 'circle',   key: 'blue'   },
   { name: 'Crimson',hex: 0xff3647, dark: 0x8c0d1b, glow: 0xff9ea8, css: '#ff3647', shape: 'diamond',  key: 'red'    },

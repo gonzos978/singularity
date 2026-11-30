@@ -205,7 +205,7 @@ export default function PerkDraftOverlay({
                   </div>
                   <div style={{ flexShrink: 0 }}>
                     <SpriteButton
-                      src="/assets/buttons/btn_select.png"
+                      src="./assets/buttons/btn_select.png"
                       alt="Select Perk"
                       height={34}
                       glow={cat.glow}
@@ -247,7 +247,7 @@ export default function PerkDraftOverlay({
                     {perk.highlight}
                   </div>
                   <SpriteButton
-                    src="/assets/buttons/btn_select.png"
+                    src="./assets/buttons/btn_select.png"
                     alt="Select Perk"
                     height={36}
                     glow={cat.glow}
@@ -273,7 +273,7 @@ export default function PerkDraftOverlay({
         </div>
 
         <SpriteButton
-          src="/assets/buttons/btn_reroll.png"
+          src="./assets/buttons/btn_reroll.png"
           alt="Reroll Perks"
           height={40}
           glow="rgba(255, 190, 46, 0.58)"

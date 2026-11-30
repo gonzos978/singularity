@@ -68,7 +68,7 @@ export default function MenuScreen({
   return (
     <div style={{
       position: 'absolute', inset: 0,
-      backgroundImage: `radial-gradient(ellipse at 50% 42%, rgba(8, 14, 34, 0.42) 0%, rgba(4, 8, 22, 0.72) 68%, rgba(2, 4, 12, 0.88) 100%), url('/assets/background/menu_background.png'), url('/assets/background/background.png')`,
+      backgroundImage: `radial-gradient(ellipse at 50% 42%, rgba(8, 14, 34, 0.42) 0%, rgba(4, 8, 22, 0.72) 68%, rgba(2, 4, 12, 0.88) 100%), url('./assets/background/background.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       display: 'flex', flexDirection: 'column',
@@ -77,7 +77,7 @@ export default function MenuScreen({
     }}>
       {/* Subtle decorative black hole artwork behind title */}
       <img
-        src="/assets/ships/black_hole.png"
+        src="./assets/ships/black_hole.png"
         alt=""
         draggable={false}
         style={{
@@ -282,7 +282,7 @@ export default function MenuScreen({
           </NeonButton>
 
           <SpriteButton
-            src="/assets/buttons/btn_start.png"
+            src="./assets/buttons/btn_start.png"
             alt="Start Sector Run"
             height={42}
             glow="rgba(0, 229, 255, 0.65)"

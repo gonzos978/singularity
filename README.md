@@ -42,3 +42,7 @@ Standard runs include a gentler opening and progressive flight guidance. Daily a
 - `src/components/`: HUD and reusable interface elements
 - `src/lib/`: sectors, perks, ships, audio, and persistence
 - `public/assets/`: game artwork
+
+## CrazyGames build
+
+Run `npm run build:crazygames` to validate and package `release/singularity-crazygames.zip`. See [submission notes](docs/CRAZYGAMES.md) for remaining release checks.

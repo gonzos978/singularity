@@ -18,7 +18,7 @@ export default function ChallengesScreen({
   return (
     <div style={{
       position: 'absolute', inset: 0,
-      backgroundImage: `radial-gradient(ellipse at 50% 25%, rgba(18, 22, 56, 0.72) 0%, rgba(5, 10, 26, 0.9) 62%, rgba(2, 4, 10, 0.97) 100%), url('/assets/background/background.png')`,
+      backgroundImage: `radial-gradient(ellipse at 50% 25%, rgba(18, 22, 56, 0.72) 0%, rgba(5, 10, 26, 0.9) 62%, rgba(2, 4, 10, 0.97) 100%), url('./assets/background/background.png')`,
       backgroundSize: 'cover',
       display: 'flex', flexDirection: 'column',
       padding: '18px 30px',

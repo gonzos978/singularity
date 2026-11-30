@@ -45,6 +45,7 @@ function publicAssetsPlugin() {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [react(), publicAssetsPlugin()],
   server: {
     hmr: true,

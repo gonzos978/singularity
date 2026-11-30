@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-// Crisp hoverable graphic button powered by /assets/buttons/*.png
+// Crisp hoverable graphic button powered by ./assets/buttons/*.png
 export default function SpriteButton({
   src,
   alt,

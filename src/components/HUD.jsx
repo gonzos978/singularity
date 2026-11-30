@@ -31,24 +31,24 @@ export default function HUD({
 
   return (
     <>
-      {/* ── Custom Cockpit HUD Frames (/assets/hud/*) ── */}
+      {/* ── Custom Cockpit HUD Frames (./assets/hud/*) ── */}
       {isPortrait ? (
         <>
-          <img src="/assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
-          <img src="/assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '25%', top: 0, width: '50%', height: '6.6%', pointerEvents: 'none', opacity: 0.95 }} />
-          <img src="/assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '22%', bottom: 0, width: '56%', height: '7.6%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', top: '0.8%', width: '44%', height: '14%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', right: '1.5%', bottom: '0.8%', width: '24%', height: '15%', pointerEvents: 'none', opacity: 0.85 }} />
+          <img src="./assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '25%', top: 0, width: '50%', height: '6.6%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '22%', bottom: 0, width: '56%', height: '7.6%', pointerEvents: 'none', opacity: 0.95 }} />
         </>
       ) : (
         <>
-          <img src="/assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '60.7%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '85.5%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
-          <img src="/assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.5%', top: 0, width: '23.05%', height: '9.3%', pointerEvents: 'none', opacity: 0.95 }} />
-          <img src="/assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.45%', top: '88.17%', width: '23.1%', height: '11.83%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/frame_top_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_top_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '60.7%', top: '0.72%', width: '38.35%', height: '29.84%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_bottom_left.png" alt="" draggable={false} style={{ position: 'absolute', left: '0.95%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/frame_bottom_right.png" alt="" draggable={false} style={{ position: 'absolute', left: '85.5%', top: '69.44%', width: '13.55%', height: '29.66%', pointerEvents: 'none', opacity: 0.92 }} />
+          <img src="./assets/hud/panel_score.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.5%', top: 0, width: '23.05%', height: '9.3%', pointerEvents: 'none', opacity: 0.95 }} />
+          <img src="./assets/hud/panel_perks.png" alt="" draggable={false} style={{ position: 'absolute', left: '38.45%', top: '88.17%', width: '23.1%', height: '11.83%', pointerEvents: 'none', opacity: 0.95 }} />
         </>
       )}
 
@@ -322,7 +322,7 @@ export default function HUD({
             position: 'absolute', left: '50%', bottom: 14, transform: 'translateX(-50%)',
             display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'auto',
           }}>
-            <img src="/assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 12, width: 'auto', marginBottom: 6, pointerEvents: 'none' }} />
+            <img src="./assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 12, width: 'auto', marginBottom: 6, pointerEvents: 'none' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 36, justifyContent: 'center' }}>
               {activeEntries.length === 0 ? (
                 <span style={{ fontSize: 10, color: 'rgba(130,170,210,0.48)', letterSpacing: 1.6, fontFamily: 'var(--font-display)' }}>
@@ -447,7 +447,7 @@ export default function HUD({
               </div>
             )}
 
-            <img src="/assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 11, width: 'auto', marginBottom: 4, pointerEvents: 'none' }} />
+            <img src="./assets/hud/label_perks_active.png" alt="PERKS ACTIVE" draggable={false} style={{ height: 11, width: 'auto', marginBottom: 4, pointerEvents: 'none' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 14px', minHeight: 36, minWidth: 160, justifyContent: 'center' }}>
               {activeEntries.length === 0 ? (
                 <span style={{ fontSize: 9, color: 'rgba(130,170,210,0.45)', letterSpacing: 1.5, fontFamily: 'var(--font-display)' }}>
