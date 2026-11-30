@@ -8,3 +8,5 @@ dist/
 Thumbs.db
 content/
 release/
+.firebase/
+firebase-debug.log*
