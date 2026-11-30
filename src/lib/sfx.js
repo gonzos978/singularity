@@ -3,6 +3,18 @@
 
 let ctx = null
 let muted = false
+let platformMuted = false
+let master = null
+const muteListeners = new Set()
+const effectiveMute = () => muted || platformMuted
+function updateMute() {
+  if (master && ctx) master.gain.setValueAtTime(effectiveMute() ? 0 : 1, ctx.currentTime)
+  for (const listener of muteListeners) listener(effectiveMute())
+}
+function output(c) {
+  if (!master) { master = c.createGain(); master.gain.value = effectiveMute() ? 0 : 1; master.connect(c.destination) }
+  return master
+}
 
 const getCtx = () => {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)()
@@ -26,7 +38,7 @@ function tone({
   delay = 0,
   filterFreq = 0,
 }) {
-  if (muted) return
+  if (effectiveMute()) return
   try {
     const c = getCtx()
     const t0 = c.currentTime + delay
@@ -49,14 +61,14 @@ function tone({
     } else {
       o.connect(g)
     }
-    g.connect(c.destination)
+    g.connect(output(c))
     o.start(t0)
     o.stop(t0 + duration + 0.02)
   } catch {}
 }
 
 function noise({ duration = 0.1, vol = 0.16, freq = 1000, q = 1, delay = 0 }) {
-  if (muted) return
+  if (effectiveMute()) return
   try {
     const c = getCtx()
     const t0 = c.currentTime + delay
@@ -78,7 +90,7 @@ function noise({ duration = 0.1, vol = 0.16, freq = 1000, q = 1, delay = 0 }) {
 
     src.connect(flt)
     flt.connect(g)
-    g.connect(c.destination)
+    g.connect(output(c))
     src.start(t0)
     src.stop(t0 + duration + 0.02)
   } catch {}
@@ -88,8 +100,10 @@ const SFX = {
   // Called directly from user gestures, including the first gesture after iOS interruptions.
   unlock: () => { try { getCtx() } catch {} },
   suspend: () => { if (ctx?.state === 'running') ctx.suspend().catch(() => {}) },
-  isMuted: () => muted,
-  toggleMute: () => { muted = !muted; return muted },
+  isMuted: effectiveMute,
+  setPlatformMuted: (value) => { platformMuted = !!value; updateMute() },
+  subscribeMute: (listener) => { muteListeners.add(listener); return () => muteListeners.delete(listener) },
+  toggleMute: () => { if (!platformMuted) muted = !muted; updateMute(); return effectiveMute() },
 
   shoot: () => {
     tone({ type: 'triangle', freq: 680, freq2: 240, duration: 0.11, vol: 0.15, attack: 0.003 })

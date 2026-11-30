@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { TOTAL_WAVES, BOSS_WAVES } from '../lib/constants.js'
 import { PERK_BY_ID, PERK_CATEGORIES } from '../lib/perks.js'
 import PerkIcon from './PerkIcon.jsx'
@@ -17,6 +17,7 @@ export default function HUD({
   gsRef,
 }) {
   const [muted, setMuted] = useState(SFX.isMuted())
+  useEffect(() => SFX.subscribeMute(setMuted), [])
   const [hoveredPerk, setHoveredPerk] = useState(null)
 
   const isPortrait = !!layout?.isPortrait

@@ -46,3 +46,5 @@ Standard runs include a gentler opening and progressive flight guidance. Daily a
 ## CrazyGames build
 
 Run `npm run build:crazygames` to validate and package `release/singularity-crazygames.zip`. See [submission notes](docs/CRAZYGAMES.md) for remaining release checks.
+
+CrazyGames HTML5 SDK v3 integration is documented in [SDK notes](docs/CRAZYGAMES-SDK.md). Standalone/Firebase builds retain local saves; CrazyGames uses the SDK Data module.

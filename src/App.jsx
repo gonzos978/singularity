@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { platform } from './lib/platform.js'
 import { getLayout, detectOrientationMode } from './lib/viewport.js'
 import { ACHIEVEMENTS } from './lib/achievements.js'
 import { TRIAL_BY_ID } from './lib/challenges.js'
@@ -54,6 +55,8 @@ export default function App() {
   const layout = useResponsiveLayout(orientationOverride)
 
   const [screen, setScreen] = useState('menu')
+  const [saveError, setSaveError] = useState(false)
+  useEffect(() => platform.subscribeStorageErrors(() => setSaveError(true)), [])
   const [meta, setMeta] = useState(loadMeta)
   const [mutators, setMutators] = useState({})
   const [runCfg, setRunCfg] = useState({
@@ -196,6 +199,7 @@ export default function App() {
   return (
     <div id="scale-wrapper" style={{ width: layout.w, height: layout.h }}>
       <div className={`game-shell ${layout.isPortrait ? 'portrait-ui' : ''}`}>
+        {saveError && <div className="save-error" role="alert">Progress could not be saved. Please check your connection before continuing.</div>}
         {screen === 'menu' && (
           <MenuScreen
             layout={layout}

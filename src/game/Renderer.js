@@ -1079,6 +1079,20 @@ export class Renderer {
     }
   }
 
+  whenReady() {
+    const textures = [...new Set(Object.values(this.tex).flat(Infinity))]
+    return Promise.all(textures.map(texture => {
+      const base = texture.baseTexture
+      if (base.valid) return Promise.resolve()
+      return new Promise((resolve, reject) => {
+        const loaded = () => { base.off('error', failed); resolve() }
+        const failed = error => { base.off('loaded', loaded); reject(error) }
+        base.once('loaded', loaded)
+        base.once('error', failed)
+      })
+    }))
+  }
+
   frame() {
     const dt = Math.min(this.app.ticker.deltaMS / 16.67, 2.5)
     const prevScore = this.gs.score
@@ -1115,6 +1129,8 @@ export class Renderer {
         aimBrake: this.gs.autoOrbit && this.gs.aimBrakeActive,
       })
     }
+
+    if (this.gs.waveCleared || this.gs.over || this.gs.breach) this.callbacks.onGameplayBreak?.()
 
     if (this.gs.waveCleared && !this.notifiedWave) {
       this.notifiedWave = true

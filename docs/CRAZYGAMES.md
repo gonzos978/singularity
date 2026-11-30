@@ -2,7 +2,7 @@
 
 Build the upload with npm ci followed by npm run build:crazygames. Upload release/singularity-crazygames.zip, whose root contains index.html. The ZIP is generated from dist only; dependencies, source, and local documentation are excluded. release/build-report.json records total file count and download size. Build validation rejects missing static assets, root-absolute asset URLs, and external Google Fonts dependencies.
 
-This is a Basic Launch build without SDK integration or ads. The SDK is optional for Basic Launch. Full Launch SDK lifecycle and cloud data integration are outside this build.
+This Basic Launch build integrates the CrazyGames HTML5 v3 SDK for lifecycle events, platform mute, and Data saves. Ads remain disabled. See CRAZYGAMES-SDK.md for integration details and required portal selections.
 
 Compatibility changes: relative Vite base and asset URLs, removed missing menu background, bundled licensed fonts, focus-loss pause, audio unlock on user gestures after interruptions, ignored keyboard auto-repeat for toggles and browser modifier shortcuts, and fixed 60 Hz simulation steps across display refresh rates. Escape does not toggle pause while fullscreen is active; P is always available. Coaching can be skipped.
 

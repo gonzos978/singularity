@@ -3,6 +3,7 @@ import { Renderer } from '../game/Renderer.js'
 import { angleFromCenter, isNearRail } from '../game/pathHelpers.js'
 import { loadMeta, saveAutoOrbitPref } from '../lib/persistence.js'
 import SFX from '../lib/sfx.js'
+import { platform } from '../lib/platform.js'
 import HUD from '../components/HUD.jsx'
 import FlightGuide from '../components/FlightGuide.jsx'
 import PerkDraftOverlay from './PerkDraftOverlay.jsx'
@@ -33,13 +34,15 @@ export default function GameScreen({
   const cvRef = useRef(null)
   const rRef = useRef(null)
   const gsRef = useRef(null)
+  const readyRef = useRef(false)
+  const focusPausedRef = useRef(false)
 
   const [paused, setPaused] = useState(false)
   const [flight, setFlight] = useState(null)
   const [tipsDismissed, setTipsDismissed] = useState(false)
   const [draftWave, setDraftWave] = useState(null)
   const [activePerks, setActivePerks] = useState({})
-  const [hud, setHud] = useState({
+  const [hud, setHud] = useState(() => ({
     score: 0,
     credits: 0,
     combo: 0,
@@ -56,7 +59,7 @@ export default function GameScreen({
     autoOrbit: loadMeta().autoOrbit,
     autoOrbitDir: 1,
     aimBrake: false,
-  })
+  }))
 
   const handleToggleAutoOrbit = () => {
     const gs = gsRef.current
@@ -75,14 +78,17 @@ export default function GameScreen({
 
   const togglePause = () => {
     const gs = gsRef.current
-    if (!gs || draftWave !== null) return
+    if (!gs || !readyRef.current || gs.waveCleared || gs.over) return
     const next = !gs.paused
     gs.paused = next
     setPaused(next)
+    focusPausedRef.current = false
+    next ? platform.gameplayStop() : platform.gameplayStart()
     next ? SFX.pause() : SFX.resume()
   }
 
   const goMenu = () => {
+    platform.gameplayStop()
     SFX.menu()
     onMenu()
   }
@@ -93,6 +99,10 @@ export default function GameScreen({
     r.advanceToNextWave(perkId)
     setActivePerks({ ...r.gs.activePerks })
     setDraftWave(null)
+    focusPausedRef.current = false
+    r.gs.paused = false
+    setPaused(false)
+    platform.gameplayStart()
   }
 
   const handleSpendCredits = (amount) => {
@@ -105,6 +115,10 @@ export default function GameScreen({
   useEffect(() => {
     const host = cvRef.current
     if (!host) return
+    platform.loadingStart()
+    let disposed = false
+    readyRef.current = false
+    focusPausedRef.current = false
     const r = new Renderer(
       host,
       {
@@ -114,7 +128,9 @@ export default function GameScreen({
       },
       {
         onHudUpdate: (snapshot) => setHud(snapshot),
+        onGameplayBreak: () => platform.gameplayStop(),
         onWaveClear: (gs) => {
+          platform.gameplayStop()
           setHud({
             score: gs.score,
             credits: gs.credits,
@@ -135,13 +151,27 @@ export default function GameScreen({
           })
           setDraftWave(gs.wave)
         },
-        onRunEnd: (won, gs) => onRunEnd(won, gs),
+        onRunEnd: (won, gs) => { platform.gameplayStop(); onRunEnd(won, gs) },
       }
     )
 
     const cv = r.canvas
     rRef.current = r
     gsRef.current = r.gs
+    r.gs.paused = true
+    r.whenReady().then(() => {
+      if (disposed) return
+      readyRef.current = true
+      platform.loadingStop()
+      r.gs.paused = focusPausedRef.current
+      setPaused(focusPausedRef.current)
+      if (!focusPausedRef.current) platform.gameplayStart()
+    }).catch(error => {
+      if (disposed) return
+      platform.loadingStop()
+      console.error('Game artwork failed to load', error)
+      setPaused(true)
+    })
 
     setFlight({ col: r.gs.nextCol, next: r.gs.queueCol, wild: r.gs.nextWild, coach: r.gs.getCoaching(), breach: false })
     // Periodic HUD sync (danger meter, stasis, orbs count, bounty progress, aim-brake)
@@ -293,7 +323,7 @@ export default function GameScreen({
       keysDown.clear()
       if (!gs) return
       gs.railInput = 0
-      if (!gs.over && !gs.waveCleared) { gs.paused = true; setPaused(true) }
+      if (!gs.over && !gs.waveCleared) { focusPausedRef.current = true; gs.paused = true; setPaused(true) }
       SFX.suspend()
     }
     const pauseWhenHidden = () => { if (document.hidden) pauseOnBlur() }
@@ -311,6 +341,10 @@ export default function GameScreen({
     window.addEventListener('keyup', onKeyUp)
 
     return () => {
+      disposed = true
+      readyRef.current = false
+      platform.gameplayStop()
+      platform.loadingStop()
       window.removeEventListener('blur', pauseOnBlur)
       document.removeEventListener('visibilitychange', pauseWhenHidden)
       cv.removeEventListener('mousemove', onMouseMove)

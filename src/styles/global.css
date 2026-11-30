@@ -159,3 +159,5 @@ canvas { display: block; }
 .portrait-ui .hud-system-controls button:nth-child(3) { right:20px; top:calc(60px + var(--touch-target,84px)); }
 .portrait-ui .hud-thumb-controls button { min-width:var(--touch-target,84px); min-height:var(--touch-target,84px); font-size:18px !important; border-radius:12px !important; touch-action:manipulation; }
 .portrait-ui .pause-screen button { font-size:17px !important; }
+
+.save-error { position:absolute; top:150px; left:10%; width:80%; z-index:100; padding:12px; border:1px solid #ffbe2e; border-radius:8px; background:#201622; color:#ffe1a0; text-align:center; font-size:16px; }

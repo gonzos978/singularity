@@ -42,7 +42,7 @@ end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeU
 fs.mkdirSync(path.join(root, 'release'), { recursive: true })
 const output = path.join(root, 'release/singularity-crazygames.zip')
 fs.writeFileSync(output, Buffer.concat([...local, directory, end]))
-const report = { files: files.length, downloadBytes: total, zipBytes: fs.statSync(output).size, entrypoint: 'index.html', sdk: 'none (Basic Launch)', ads: false, mobileEligibilitySizePass: total <= 20 * 1024 * 1024 }
+const report = { files: files.length, downloadBytes: total, zipBytes: fs.statSync(output).size, entrypoint: 'index.html', sdk: 'CrazyGames HTML5 v3: lifecycle, platform mute, Data saves', ads: false, mobileEligibilitySizePass: total <= 20 * 1024 * 1024 }
 fs.writeFileSync(path.join(root, 'release/build-report.json'), JSON.stringify(report, null, 2) + '\n')
 console.log(JSON.stringify(report, null, 2))
 console.log(`Created ${output}`)
