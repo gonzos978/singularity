@@ -222,7 +222,7 @@ export default function HUD({
       {/* Portrait Mode: Centered Bounty Banner safely above the vertical orbital rail */}
       {isPortrait && bounty && (
         <div style={{
-          position: 'absolute', top: 88, left: '50%', transform: 'translateX(-50%)',
+          position: 'absolute', top: 118, left: '50%', transform: 'translateX(-50%)',
           padding: '5px 14px', borderRadius: 7,
           background: bounty.completed
             ? 'rgba(12, 46, 32, 0.9)'
