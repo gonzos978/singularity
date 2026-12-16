@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>window.GamePixConfig = { lifecycle: 'manual' };</script>
+    <script src="https://integration.gamepix.com/sdk/v3/gamepix.sdk.js"></script>
     <title>SINGULARITY — Roguelite Orbital Marble-Shooter</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div role="status" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#030610;color:#9ef6ff;font:18px sans-serif"><strong>SINGULARITY</strong><p id="boot-progress">Loading…</p></div></div>
     <script type="module" src="./src/main.jsx"></script>
   </body>
 </html>
