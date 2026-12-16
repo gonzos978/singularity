@@ -10,3 +10,6 @@ content/
 release/
 .firebase/
 firebase-debug.log*
+
+# Local OpenGame account metadata
+.opengame/

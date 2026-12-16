@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { launchWithAd } from './lib/y8.js'
 import { getLayout, detectOrientationMode } from './lib/viewport.js'
 import { ACHIEVEMENTS } from './lib/achievements.js'
 import { TRIAL_BY_ID } from './lib/challenges.js'
@@ -202,8 +203,8 @@ export default function App() {
             meta={meta}
             mutators={mutators}
             onToggleOrientation={toggleOrientation}
-            onStartRun={startRun}
-            onStartDaily={startDaily}
+            onStartRun={idx => launchWithAd(() => startRun(idx))}
+            onStartDaily={daily => launchWithAd(() => startDaily(daily))}
             onChallenges={() => setScreen('challenges')}
             onHangar={() => setScreen('hangar')}
             onHighScores={() => setScreen('highscores')}
@@ -217,7 +218,7 @@ export default function App() {
             meta={meta}
             mutators={mutators}
             onToggleMutator={toggleMutator}
-            onLaunchTrial={startTrial}
+            onLaunchTrial={trial => launchWithAd(() => startTrial(trial))}
             onBack={() => setScreen('menu')}
           />
         )}
@@ -255,7 +256,7 @@ export default function App() {
           <EndScreen
             layout={layout}
             result={result}
-            onReplay={replayCurrent}
+            onReplay={() => launchWithAd(replayCurrent)}
             onHangar={() => setScreen('hangar')}
             onMenu={() => setScreen('menu')}
           />

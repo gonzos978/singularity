@@ -11,6 +11,9 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './styles/global.css'
 import SFX from './lib/sfx.js'
+import { initY8 } from './lib/y8.js'
+
+initY8()
 
 document.addEventListener('pointerdown', SFX.unlock, { passive: true })
 document.addEventListener('touchend', SFX.unlock, { passive: true })
