@@ -44,3 +44,12 @@ test('SDK unavailable remains playable with browser saves',async()=>{
  let actions=0;await bridge.interstitial(()=>actions++)
  assert.equal(actions,1)
 })
+
+test('standalone sound events mute without pausing and preserve overlapping pause reasons',()=>{
+ const {bridge,events,mutes}=harness()
+ events.soundOff();assert.equal(bridge.isPaused(),false);assert.equal(mutes.at(-1),true)
+ events.pause();events.soundOn();assert.equal(mutes.at(-1),true)
+ events.resume();assert.equal(mutes.at(-1),false)
+ events.soundOff();bridge.visibility(true);events.soundOn();assert.equal(mutes.at(-1),true)
+ bridge.visibility(false);assert.equal(mutes.at(-1),false)
+})

@@ -27,3 +27,6 @@ separate step after upload. ZIP must contain dist contents with index.html at ro
 References:
 - https://my.gamepix.com/guidelines/submission
 - https://my.gamepix.com/sdk/doc
+
+Hosted preview additionally checks standalone soundOff/soundOn events. These use an
+independent mute reason and do not pause gameplay by themselves.

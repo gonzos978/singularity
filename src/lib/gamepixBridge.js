@@ -1,19 +1,22 @@
 // The SDK must load before the application reads localStorage.
 export function createGamePixBridge(sdk, audio) {
-  let sdkPaused = false, hidden = false, busy = false, loaded = false
+  let sdkPaused = false, hidden = false, soundOff = false, busy = false, loaded = false
   let readyPromise
   const listeners = new Set()
   const isPaused = () => sdkPaused || hidden
   const isBlocked = () => isPaused() || busy
   const notify = () => {
-    audio.setPlatformMuted(isPaused())
-    if (!isPaused()) audio.unlock()
+    audio.setPlatformMuted(isPaused() || soundOff)
+    if (!isPaused() && !soundOff) audio.unlock()
     for (const fn of listeners) fn(isPaused(), isBlocked())
   }
   const pause = () => { sdkPaused = true; notify() }
   const resume = () => { sdkPaused = false; notify() }
   sdk?.events?.on('pause', pause)
   sdk?.events?.on('resume', resume)
+  // The Player also sends standalone audio controls around overlays and tab changes.
+  sdk?.events?.on('soundOff', () => { soundOff = true; notify() })
+  sdk?.events?.on('soundOn', () => { soundOff = false; notify() })
 
   const bridge = {
     isPaused, isBlocked,
