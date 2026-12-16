@@ -15,8 +15,12 @@ export function createGamePixBridge(sdk, audio) {
   sdk?.events?.on('pause', pause)
   sdk?.events?.on('resume', resume)
   // The Player also sends standalone audio controls around overlays and tab changes.
-  sdk?.events?.on('soundOff', () => { soundOff = true; notify() })
-  sdk?.events?.on('soundOn', () => { soundOff = false; notify() })
+  const mute = () => { soundOff = true; notify() }
+  const unmute = () => { soundOff = false; notify() }
+  sdk?.events?.on('soundOff', mute)
+  sdk?.events?.on('soundOn', unmute)
+  // Player validation also checks the legacy audio callbacks. Both paths are idempotent.
+  if (sdk) { sdk.soundOff = mute; sdk.soundOn = unmute }
 
   const bridge = {
     isPaused, isBlocked,
