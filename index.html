@@ -3,6 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      window.__gdEvents = [];
+      window.GD_OPTIONS = {
+        gameId: '507a67e2466548eeb97dd84f1d0a7331',
+        onEvent: function(event) {
+          if (window.__gdOnEvent) window.__gdOnEvent(event);
+          else window.__gdEvents.push(event);
+        }
+      };
+      (function(d, s, id) {
+        if (d.getElementById(id)) return;
+        var js = d.createElement(s);
+        js.id = id;
+        js.src = 'https://html5.api.gamedistribution.com/main.min.js';
+        d.head.appendChild(js);
+      })(document, 'script', 'gamedistribution-jssdk');
+    </script>
     <title>SINGULARITY — Roguelite Orbital Marble-Shooter</title>
   </head>
   <body>

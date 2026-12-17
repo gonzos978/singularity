@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { gd } from './lib/gamedistribution.js'
 import { getLayout, detectOrientationMode } from './lib/viewport.js'
 import { ACHIEVEMENTS } from './lib/achievements.js'
 import { TRIAL_BY_ID } from './lib/challenges.js'
@@ -52,6 +53,9 @@ function useResponsiveLayout(overrideMode) {
 export default function App() {
   const [orientationOverride, setOrientationOverride] = useState(null) // null = auto, 'portrait', 'landscape'
   const layout = useResponsiveLayout(orientationOverride)
+
+  const [platformBlocked, setPlatformBlocked] = useState(gd.isBlocked)
+  useEffect(() => gd.subscribe((paused, blocked) => setPlatformBlocked(blocked)), [])
 
   const [screen, setScreen] = useState('menu')
   const [meta, setMeta] = useState(loadMeta)
@@ -195,6 +199,7 @@ export default function App() {
 
   return (
     <div id="scale-wrapper" style={{ width: layout.w, height: layout.h }}>
+      {platformBlocked && <div className="platform-blocker" role="status" aria-live="polite">Please wait…</div>}
       <div className={`game-shell ${layout.isPortrait ? 'portrait-ui' : ''}`}>
         {screen === 'menu' && (
           <MenuScreen
@@ -202,8 +207,8 @@ export default function App() {
             meta={meta}
             mutators={mutators}
             onToggleOrientation={toggleOrientation}
-            onStartRun={startRun}
-            onStartDaily={startDaily}
+            onStartRun={idx => gd.interstitial(() => startRun(idx))}
+            onStartDaily={daily => gd.interstitial(() => startDaily(daily))}
             onChallenges={() => setScreen('challenges')}
             onHangar={() => setScreen('hangar')}
             onHighScores={() => setScreen('highscores')}
@@ -217,7 +222,7 @@ export default function App() {
             meta={meta}
             mutators={mutators}
             onToggleMutator={toggleMutator}
-            onLaunchTrial={startTrial}
+            onLaunchTrial={trial => gd.interstitial(() => startTrial(trial))}
             onBack={() => setScreen('menu')}
           />
         )}
@@ -255,9 +260,9 @@ export default function App() {
           <EndScreen
             layout={layout}
             result={result}
-            onReplay={replayCurrent}
-            onHangar={() => setScreen('hangar')}
-            onMenu={() => setScreen('menu')}
+            onReplay={() => gd.interstitial(replayCurrent)}
+            onHangar={() => gd.interstitial(() => setScreen('hangar'))}
+            onMenu={() => gd.interstitial(() => setScreen('menu'))}
           />
         )}
 

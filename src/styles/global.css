@@ -159,3 +159,9 @@ canvas { display: block; }
 .portrait-ui .hud-system-controls button:nth-child(3) { right:20px; top:calc(60px + var(--touch-target,84px)); }
 .portrait-ui .hud-thumb-controls button { min-width:var(--touch-target,84px); min-height:var(--touch-target,84px); font-size:18px !important; border-radius:12px !important; touch-action:manipulation; }
 .portrait-ui .pause-screen button { font-size:17px !important; }
+
+body { -ms-touch-action:none; touch-action:none; }
+.platform-blocker { position:absolute; inset:0; z-index:10000; display:grid; place-content:center; background:rgba(3,6,16,.94); color:#9ef6ff; font:24px var(--font-display); }
+
+/* Keep browser focus scrolling from shifting the centered arena. */
+#root { position:fixed; inset:0; }

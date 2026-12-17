@@ -3,6 +3,7 @@ import { Renderer } from '../game/Renderer.js'
 import { angleFromCenter, isNearRail } from '../game/pathHelpers.js'
 import { loadMeta, saveAutoOrbitPref } from '../lib/persistence.js'
 import SFX from '../lib/sfx.js'
+import { gd } from '../lib/gamedistribution.js'
 import HUD from '../components/HUD.jsx'
 import FlightGuide from '../components/FlightGuide.jsx'
 import PerkDraftOverlay from './PerkDraftOverlay.jsx'
@@ -59,6 +60,7 @@ export default function GameScreen({
   }))
 
   const handleToggleAutoOrbit = () => {
+    if (gd.isBlocked()) return
     const gs = gsRef.current
     if (!gs) return
     const next = gs.toggleAutoOrbit()
@@ -67,6 +69,7 @@ export default function GameScreen({
   }
 
   const handleFlipOrbit = () => {
+    if (gd.isBlocked()) return
     const gs = gsRef.current
     if (!gs) return
     gs.flipOrbit()
@@ -74,6 +77,7 @@ export default function GameScreen({
   }
 
   const togglePause = () => {
+    if (gd.isBlocked()) return
     const gs = gsRef.current
     if (!gs || gs.waveCleared || gs.over) return
     const next = !gs.paused
@@ -83,11 +87,12 @@ export default function GameScreen({
   }
 
   const goMenu = () => {
+    if (gd.isBlocked()) return
     SFX.menu()
     onMenu()
   }
 
-  const handleSelectPerk = (perkId) => {
+  const applyPerk = (perkId) => {
     const r = rRef.current
     if (!r) return
     r.advanceToNextWave(perkId)
@@ -95,7 +100,14 @@ export default function GameScreen({
     setDraftWave(null)
   }
 
+  const handleSelectPerk = (perkId) => {
+    if (gd.isBlocked()) return
+    if (draftWave % 2 === 0) gd.interstitial(() => applyPerk(perkId))
+    else applyPerk(perkId)
+  }
+
   const handleSpendCredits = (amount) => {
+    if (gd.isBlocked()) return
     const gs = gsRef.current
     if (!gs) return
     gs.credits = Math.max(0, gs.credits - amount)
@@ -105,6 +117,7 @@ export default function GameScreen({
   useEffect(() => {
     const host = cvRef.current
     if (!host) return
+    let mounted = true
     const r = new Renderer(
       host,
       {
@@ -114,7 +127,9 @@ export default function GameScreen({
       },
       {
         onHudUpdate: (snapshot) => setHud(snapshot),
-        onWaveClear: (gs) => {
+        onWaveClear: async (gs) => {
+          await gd.whenActive()
+          if (!mounted) return
           setHud({
             score: gs.score,
             credits: gs.credits,
@@ -135,13 +150,23 @@ export default function GameScreen({
           })
           setDraftWave(gs.wave)
         },
-        onRunEnd: (won, gs) => onRunEnd(won, gs),
+        onRunEnd: async (won, gs) => {
+          await gd.whenActive()
+          if (mounted) onRunEnd(won, gs)
+        },
       }
     )
 
     const cv = r.canvas
     rRef.current = r
     gsRef.current = r.gs
+    const keysDown = new Set()
+    const unsubscribePlatform = gd.subscribe(platformPaused => {
+      keysDown.clear()
+      r.gs.railInput = 0
+      if (platformPaused) r.app.stop()
+      else r.app.start()
+    })
 
     setFlight({ col: r.gs.nextCol, next: r.gs.queueCol, wild: r.gs.nextWild, coach: r.gs.getCoaching(), breach: false })
     // Periodic HUD sync (danger meter, stasis, orbs count, bounty progress, aim-brake)
@@ -172,14 +197,14 @@ export default function GameScreen({
     // Pointer / Mouse controls
     const onMouseMove = (e) => {
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       const { x, y } = clientToCanvas(e.clientX, e.clientY, cv, layout.w, layout.h)
       gs.setAim(x, y)
     }
 
     const onMouseDown = (e) => {
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       const { x, y } = clientToCanvas(e.clientX, e.clientY, cv, layout.w, layout.h)
       if (e.button === 2) {
         if (gs.autoOrbit) handleFlipOrbit()
@@ -200,7 +225,7 @@ export default function GameScreen({
 
     const onWheel = (e) => {
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       e.preventDefault()
       gs.nudgeRail(Math.sign(e.deltaY) * 0.16)
     }
@@ -210,7 +235,7 @@ export default function GameScreen({
     const onTouchStart = (e) => {
       e.preventDefault()
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       const t = e.changedTouches[0]
       const { x, y } = clientToCanvas(t.clientX, t.clientY, cv, layout.w, layout.h)
       if (isNearRail(x, y, 42, layout)) {
@@ -225,7 +250,7 @@ export default function GameScreen({
     const onTouchMove = (e) => {
       e.preventDefault()
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       const t = e.changedTouches[0]
       const { x, y } = clientToCanvas(t.clientX, t.clientY, cv, layout.w, layout.h)
       if (touchMovedOnRail) {
@@ -238,7 +263,7 @@ export default function GameScreen({
     const onTouchEnd = (e) => {
       e.preventDefault()
       const gs = gsRef.current
-      if (!gs || gs.paused || gs.waveCleared) return
+      if (gd.isBlocked() || !gs || gs.paused || gs.waveCleared) return
       if (!touchMovedOnRail) {
         const t = e.changedTouches[0]
         const { x, y } = clientToCanvas(t.clientX, t.clientY, cv, layout.w, layout.h)
@@ -249,7 +274,6 @@ export default function GameScreen({
     }
 
     // Keyboard controls
-    const keysDown = new Set()
     const updateRailInput = () => {
       const gs = gsRef.current
       if (!gs) return
@@ -259,6 +283,7 @@ export default function GameScreen({
     }
 
     const onKeyDown = (e) => {
+      if (gd.isBlocked()) return
       if (e.ctrlKey || e.metaKey || e.altKey) return
       if (e.repeat && ['Space', 'KeyR', 'KeyO', 'Escape', 'KeyP'].includes(e.code)) return
       if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault()
@@ -287,18 +312,12 @@ export default function GameScreen({
       updateRailInput()
     }
 
-    // A platform navigation or lost focus must never leave the simulation running.
-    const pauseOnBlur = () => {
-      const gs = gsRef.current
+    // Losing iframe focus releases keys; only page visibility and the SDK pause play.
+    const releaseKeys = () => {
       keysDown.clear()
-      if (!gs) return
-      gs.railInput = 0
-      if (!gs.over && !gs.waveCleared) { gs.paused = true; setPaused(true) }
-      SFX.suspend()
+      if (gsRef.current) gsRef.current.railInput = 0
     }
-    const pauseWhenHidden = () => { if (document.hidden) pauseOnBlur() }
-    window.addEventListener('blur', pauseOnBlur)
-    document.addEventListener('visibilitychange', pauseWhenHidden)
+    window.addEventListener('blur', releaseKeys)
 
     cv.addEventListener('mousemove', onMouseMove)
     cv.addEventListener('mousedown', onMouseDown)
@@ -311,8 +330,9 @@ export default function GameScreen({
     window.addEventListener('keyup', onKeyUp)
 
     return () => {
-      window.removeEventListener('blur', pauseOnBlur)
-      document.removeEventListener('visibilitychange', pauseWhenHidden)
+      mounted = false
+      unsubscribePlatform()
+      window.removeEventListener('blur', releaseKeys)
       cv.removeEventListener('mousemove', onMouseMove)
       cv.removeEventListener('mousedown', onMouseDown)
       cv.removeEventListener('contextmenu', onContextMenu)
